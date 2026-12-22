@@ -1,4 +1,5 @@
 /*
+12/22/26: Added Percentages
 One row per booking in booking_payment_summary:
 booking_id	service_type	payment_status
 101	Camp	Paid in full
@@ -13,24 +14,38 @@ Write a query returning one row per service_type with:
 - Known-status booking count—excluding Needs review.
 */
 
-WITH CTE AS (
-  SELECT
-    service_type,
-    COUNT(*) AS total_rows,
-    SUM(CASE WHEN payment_status = 'Outstanding'
-             THEN 1 ELSE 0 END) AS outstanding,
-    SUM(CASE WHEN payment_status <> 'Needs review'
-             THEN 1 ELSE 0 END) AS known_status_bookings
-  FROM `booking_payment_summary`
-  GROUP BY service_type
+--12/22/26 Practice
+--Add runnable sample data and verify service-level percentages
+
+WITH booking_payment_summary AS (
+  SELECT 101 AS booking_id, 'Camp' AS service_type,
+         'Paid in full' AS payment_status
+  UNION ALL
+  SELECT 102, 'Camp', 'Outstanding'
+  UNION ALL
+  SELECT 103, 'Boarding', 'Needs review'
+  UNION ALL
+  SELECT 104, 'Boarding', 'Paid in full'
+  UNION ALL
+  SELECT 105, 'Training', 'Needs review'
+)
+, service_counts AS (
+SELECT service_type, count(*) as Total_Bookings, 
+SUM (CASE WHEN payment_status = 'Outstanding' THEN 1 ELSE 0 END) as Outstanding_Bookings,
+SUM(CASE WHEN payment_status != 'Needs review'
+         THEN 1 ELSE 0 END) AS Known_Status_Bookings
+FROM booking_payment_summary
+GROUP BY service_type
 )
 SELECT
   service_type,
-  total_rows,
-  known_status_bookings,
-  100.0 * outstanding / NULLIF(known_status_bookings, 0)
+  Total_Bookings,
+  Outstanding_Bookings,
+  Known_Status_Bookings,
+  100.0 * Outstanding_Bookings / NULLIF(Known_Status_Bookings, 0)
     AS pct_outstanding_known_status
-FROM CTE;
+FROM service_counts;
+--no known-status bookings means the percentage is unavailable, not zero.
 
 /*
 What percentage would Training return—and how does that differ from Boarding’s result?
