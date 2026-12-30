@@ -1,0 +1,6 @@
+reading_activity.csv
+Kindle*.csv
+BookRelation.csv
+SeriesRelation.csv
+*.zip
+__pycache__/
