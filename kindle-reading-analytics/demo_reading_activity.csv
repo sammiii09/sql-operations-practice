@@ -1,0 +1,9 @@
+book_id,book_title,event_date,event_type,reading_milliseconds,completion_method
+DEMO000001,Example Book A,2025-01-01,reading_session,1800000,
+DEMO000001,Example Book A,2025-01-02,reading_session,3600000,
+DEMO000001,Example Book A,2025-01-02,completion,,BOTH
+DEMO000002,Example Book B,2025-01-15,reading_session,7200000,
+DEMO000002,Example Book B,2025-02-01,reading_session,0,
+DEMO000003,Example Book C,2025-02-01,reading_session,2700000,
+DEMO000003,Example Book C,2025-02-03,completion,,MANUAL
+DEMO000004,Example Book D,2025-02-10,completion,,AUTOMATIC
